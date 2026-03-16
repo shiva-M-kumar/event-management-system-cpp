@@ -25,7 +25,10 @@ public:
     Event(string n, int c, Artist a, Organizer o)
         : name(n), capacity(c), artist(a), organizer(o) {}
 
-    string getName() const { return name; }
+    string getName() const 
+{ 
+    return name; 
+}
 
     virtual void display() const
     {
