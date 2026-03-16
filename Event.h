@@ -56,7 +56,11 @@ public:
     void displayAttendees() const
     {
         cout << "\n  Attendees for \"" << name << "\":" << endl;
-        if (attendees.empty()) { cout << "  (none yet)\n"; return; }
+        if (attendees.empty()) 
+        { 
+            cout << "  (none yet)\n"; 
+            return; 
+        }
         for (auto* a : attendees) a->display();
     }
 
@@ -76,7 +80,11 @@ public:
 
     void displayTickets() const
     {
-        if (tickets.empty()) { cout << "  No tickets created yet.\n"; return; }
+        if (tickets.empty()) 
+        { 
+            cout << "  No tickets created yet.\n"; 
+            return; 
+        }
         for (size_t i = 0; i < tickets.size(); i++)
         {
             cout << "  [" << i << "] ";
