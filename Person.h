@@ -32,9 +32,7 @@ public:
         cout << "  Age  : " << age  << endl;
     }
 // destructor
-    virtual ~Person() {
-
-    }
+    virtual ~Person() { }
 };
 
 // ─────────────────────────────────────────────
