@@ -1,6 +1,6 @@
 #include "Menu.h"
 
-int main()
+int main() 
 {
     EventManager manager;
     runMainMenu(manager);
