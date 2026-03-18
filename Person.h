@@ -10,8 +10,6 @@ using namespace std;
 // ─────────────────────────────────────────────
 /*This class represent a general person
 it contains basic details like:
-- Name of the person
--Age of the person
 */
 class Person
 {
@@ -21,9 +19,7 @@ protected:
 
 public:
 //constructor
-    Person(string n, int a) : name(n), age(a) {
-
-    }
+    Person(string n, int a) : name(n), age(a) {}
 // display basic data
 
     virtual void display() const
