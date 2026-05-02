@@ -6,11 +6,9 @@
 #include <string>
 #include "Person.h"
 #include "Ticket.h"
+
 using namespace std;
 
-// ─────────────────────────────────────────────
-//  Base class: Event
-// ─────────────────────────────────────────────
 class Event
 {
 protected:
@@ -18,97 +16,129 @@ protected:
     int capacity;
     Artist artist;
     Organizer organizer;
+
     vector<Attendee*> attendees;
     vector<Ticket> tickets;
 
 public:
     Event(string n, int c, Artist a, Organizer o)
-        : name(n), capacity(c), artist(a), organizer(o) {}
-
-    string getName() const 
-{ 
-    return name; 
-}
-
-    virtual void display() const
     {
-        cout << "\n  Event Name : " << name    << endl;
-        cout << "  Capacity   : " << capacity << endl;
+        name = n;
+        capacity = c;
+        artist = a;
+        organizer = o;
+    }
+
+    string getName()
+    {
+        return name;
+    }
+
+    virtual void display()
+    {
+        cout << "\nEvent Name: " << name << endl;
+        cout << "Capacity: " << capacity << endl;
+
         artist.display();
         organizer.display();
-        cout << "\n  Attendees registered: " << attendees.size() << endl;
-        for (size_t i = 0; i < tickets.size(); i++)
+
+        cout << "\nTotal Attendees: " << attendees.size() << endl;
+
+        for (int i = 0; i < tickets.size(); i++)
         {
-            cout << "  [" << i << "] ";
+            cout << "Ticket " << i << ": ";
             tickets[i].display();
         }
-        cout << "  Revenue : Rs." << revenue() << endl;
+
+        cout << "Revenue: " << revenue() << endl;
     }
 
     void addAttendee(Attendee* a)
     {
-        if ((int)attendees.size() < capacity)
+        if (attendees.size() < capacity)
+        {
             attendees.push_back(a);
+        }
         else
-            cout << "  Event is full!\n";
+        {
+            cout << "Event Full!" << endl;
+        }
     }
 
-    void displayAttendees() const
+    void displayAttendees()
     {
-        cout << "\n  Attendees for \"" << name << "\":" << endl;
-        if (attendees.empty()) 
-        { 
-            cout << "  (none yet)\n"; 
-            return; 
+        cout << "\nAttendees List:\n";
+
+        if (attendees.size() == 0)
+        {
+            cout << "No attendees\n";
+            return;
         }
-        for (auto* a : attendees) a->display();
+
+        for (int i = 0; i < attendees.size(); i++)
+        {
+            attendees[i]->display();
+        }
     }
 
     void createTicket(string type, double price)
     {
-        tickets.push_back(Ticket(type, price));
-        cout << "  Ticket [" << type << "] created.\n";
+        Ticket t(type, price);
+        tickets.push_back(t);
+        cout << "Ticket Created\n";
     }
 
     void sellTicket(int index)
     {
-        if (index >= 0 && index < (int)tickets.size())
+        if (index >= 0 && index < tickets.size())
+        {
             tickets[index].sell();
+        }
         else
-            cout << "  Invalid ticket index!\n";
+        {
+            cout << "Invalid Ticket\n";
+        }
     }
 
-    void displayTickets() const
+    void displayTickets()
     {
-        if (tickets.empty()) 
-        { 
-            cout << "  No tickets created yet.\n"; 
-            return; 
-        }
-        for (size_t i = 0; i < tickets.size(); i++)
+        if (tickets.size() == 0)
         {
-            cout << "  [" << i << "] ";
+            cout << "No Tickets\n";
+            return;
+        }
+
+        for (int i = 0; i < tickets.size(); i++)
+        {
             tickets[i].display();
         }
     }
 
-    double revenue() const
+    double revenue()
     {
         double total = 0;
-        for (const auto& t : tickets)
-            if (t.isSold()) total += t.getPrice();
+
+        for (int i = 0; i < tickets.size(); i++)
+        {
+            if (tickets[i].isSold())
+            {
+                total = total + tickets[i].getPrice();
+            }
+        }
+
         return total;
     }
 
-    virtual ~Event()
+    ~Event()
     {
-        for (auto* a : attendees) delete a;
+        for (int i = 0; i < attendees.size(); i++)
+        {
+            delete attendees[i];
+        }
     }
 };
 
-// ─────────────────────────────────────────────
-//  Derived class: Concert
-// ─────────────────────────────────────────────
+// -------- Derived Class: Concert --------
 class Concert : public Event
 {
 private:
@@ -117,22 +147,23 @@ private:
 
 public:
     Concert(string n, int c, Artist a, Organizer o, string v, string d)
-        : Event(n, c, a, o), venue(v), date(d) {}
-
-    void display() const override
+        : Event(n, c, a, o)
     {
-        cout << "\n========================================" << endl;
-        cout << "  CONCERT: " << name  << endl;
-        cout << "  Venue  : " << venue << endl;
-        cout << "  Date   : " << date  << endl;
-        cout << "========================================" << endl;
+        venue = v;
+        date = d;
+    }
+
+    void display()
+    {
+        cout << "\n--- Concert ---\n";
+        cout << "Venue: " << venue << endl;
+        cout << "Date: " << date << endl;
+
         Event::display();
     }
 };
 
-// ─────────────────────────────────────────────
-//  Derived class: VirtualEvent
-// ─────────────────────────────────────────────
+// -------- Derived Class: VirtualEvent --------
 class VirtualEvent : public Event
 {
 private:
@@ -143,18 +174,22 @@ private:
 public:
     VirtualEvent(string n, int c, Artist a, Organizer o,
                  string p, string l, int mv)
-        : Event(n, c, a, o), platform(p), link(l), maxViewers(mv) {}
-
-    void display() const override
+        : Event(n, c, a, o)
     {
-        cout << "\n========================================" << endl;
-        cout << "  VIRTUAL EVENT: " << name       << endl;
-        cout << "  Platform     : " << platform   << endl;
-        cout << "  Link         : " << link        << endl;
-        cout << "  Max Viewers  : " << maxViewers  << endl;
-        cout << "========================================" << endl;
+        platform = p;
+        link = l;
+        maxViewers = mv;
+    }
+
+    void display()
+    {
+        cout << "\n--- Virtual Event ---\n";
+        cout << "Platform: " << platform << endl;
+        cout << "Link: " << link << endl;
+        cout << "Max Viewers: " << maxViewers << endl;
+
         Event::display();
     }
 };
 
-#endif // EVENT_H
+#endif
