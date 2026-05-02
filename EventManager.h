@@ -4,11 +4,9 @@
 #include <iostream>
 #include <vector>
 #include "Event.h"
+
 using namespace std;
 
-// ─────────────────────────────────────────────
-//  EventManager class
-// ─────────────────────────────────────────────
 class EventManager
 {
 private:
@@ -20,34 +18,59 @@ public:
         events.push_back(e);
     }
 
-    int count() const
+    int count()
     {
-        return (int)events.size();
+        return events.size();
     }
 
-    void listEvents() const
+    void listEvents()
     {
-        if (events.empty()) { cout << "  No events added yet.\n"; return; }
-        for (int i = 0; i < (int)events.size(); i++)
-            cout << "  [" << i << "] " << events[i]->getName() << endl;
+        if (events.size() == 0)
+        {
+            cout << "No events added yet.\n";
+            return;
+        }
+
+        for (int i = 0; i < events.size(); i++)
+        {
+            cout << i << " : " << events[i]->getName() << endl;
+        }
     }
 
     Event* getEvent(int i)
     {
-        if (i >= 0 && i < (int)events.size()) return events[i];
-        return nullptr;
+        if (i >= 0 && i < events.size())
+        {
+            return events[i];
+        }
+        else
+        {
+            return NULL;
+        }
     }
 
-    void showAll() const
+    void showAll()
     {
-        if (events.empty()) { cout << "  No events to display.\n"; return; }
-        for (auto* e : events) e->display();
+        if (events.size() == 0)
+        {
+            cout << "No events to display.\n";
+            return;
+        }
+
+        for (int i = 0; i < events.size(); i++)
+        {
+            events[i]->display();
+        }
     }
 
     ~EventManager()
     {
-        for (auto* e : events) delete e;
+        for (int i = 0; i < events.size(); i++)
+        {
+            delete events[i];
+        }
     }
 };
+#endif
 
-#endif // EVENTMANAGER_H
+#endif
