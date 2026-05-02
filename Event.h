@@ -138,7 +138,6 @@ public:
     }
 };
 
-// -------- Derived Class: Concert --------
 class Concert : public Event
 {
 private:
@@ -163,7 +162,6 @@ public:
     }
 };
 
-// -------- Derived Class: VirtualEvent --------
 class VirtualEvent : public Event
 {
 private:
