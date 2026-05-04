@@ -5,46 +5,51 @@
 #include <string>
 using namespace std;
 
-// ─────────────────────────────────────────────
-//  Ticket class
-// ─────────────────────────────────────────────
-//Ticket class to manage ticket details and status
 class Ticket
 {
 private:
+    int ticketID;
     string type;
     double price;
-    bool sold;  // sold status (true=sold , false = not sold)
+    string seatNumber;
+    string bookingTime;
+    bool sold;
 
 public:
-//constructor to intialize ticket details
-    Ticket(string t, double p) : type(t), price(p), sold(false) {
-
+    Ticket(int id, string t, double p, string seat, string time)
+    {
+        ticketID = id;
+        type = t;
+        price = p;
+        seatNumber = seat;
+        bookingTime = time;
+        sold = false;
     }
-
-    bool isSold() const { return sold; }
-
-    double getPrice() const { return price; }
 
     void sell()
     {
-        if (!sold)
-        {
-            sold = true;
-            cout << "  Ticket sold successfully!\n";
-        }
-        else
-        {
-            cout << "  Ticket already sold.\n";
-        }
+        sold = true;
     }
-   //Display ticket details
+
+    bool isSold() const
+    {
+        return sold;
+    }
+
+    double getPrice() const
+    {
+        return price;
+    }
+
     void display() const
     {
-        cout << "  Type: " << type
-             << " | Price: Rs." << price
-             << " | Sold: " << (sold ? "Yes" : "No") << endl;
+        cout << "Ticket ID: " << ticketID
+             << ", Type: " << type
+             << ", Price: " << price
+             << ", Seat: " << seatNumber
+             << ", Time: " << bookingTime
+             << ", Status: " << (sold ? "Sold" : "Available") << endl;
     }
 };
 
-#endif // TICKET_H
+#endif
